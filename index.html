@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ظفار | معاينة التصميم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#F6F8F7;--card:#fff;--ink:#0F2A26;--muted:#5C706B;--p:#0B5D55;--p2:#0F7B70;--gold:#F2B33D;--line:#DCE5E2;--r:24px;
+ --s1:#1d6b5b;--s2:#5fa58f;--s3:#cfe6d6;--sun:#ffe9a8;--m1:#2f7a66;--m2:#1f6252;--m3:#154b3f;--m4:#0d362e}
+:root[data-theme=dark]{--bg:#0A1614;--card:#12241f;--ink:#E8F2EF;--muted:#93aaa4;--p:#5CCDB8;--p2:#3fb39d;--line:#223a34}
+.dry-mode{--s1:#2C7A87;--s2:#86c1c9;--s3:#f1dfae;--sun:#fff3c4;--m1:#c9a36a;--m2:#b58a4e;--m3:#9a7338;--m4:#7d5d2a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:17px;padding-bottom:70px}
+h1,h2,h3{line-height:1.25;font-weight:800}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{scroll-margin-top:80px}
+
+/* الشريط */
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;transition:.3s;color:#fff}
+.nav.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+:root[data-theme=dark] .nav.solid{background:rgba(10,22,20,.9)}
+.logo{font-size:1.6rem;font-weight:800}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:22px;font-size:.95rem;font-weight:500}
+.links a{opacity:.9}.links a:hover{opacity:1;color:var(--gold)}
+.tools{display:flex;gap:8px}
+.pill{border:1.5px solid currentColor;background:transparent;border-radius:40px;padding:2px 16px;cursor:pointer;opacity:.9}
+
+/* الواجهة */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 6vw 150px;color:#fff;overflow:hidden;background:var(--m4)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.s1{stop-color:var(--s1);transition:.8s}.s2{stop-color:var(--s2)}.s3{stop-color:var(--s3)}
+.sun{fill:var(--sun);opacity:.9}
+.m1{fill:var(--m1);opacity:.55}.m2{fill:var(--m2);opacity:.85}.m3{fill:var(--m3)}.m4{fill:var(--m4)}
+.mist{position:absolute;left:-20%;right:-20%;height:28%;filter:blur(28px);background:radial-gradient(ellipse,rgba(255,255,255,.55),transparent 65%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none;transition:opacity .8s}
+.m-a{bottom:26%}.m-b{bottom:14%;animation-duration:22s;animation-direction:alternate-reverse}
+.dry-mode .mist{opacity:0}
+@keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.hero-in{position:relative;z-index:3;max-width:760px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:2px 18px;border-radius:30px;font-size:.9rem;margin-bottom:18px}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem)}
+.hero h1 b{color:var(--gold)}
+.sub{font-size:1.2rem;max-width:44ch;margin:14px 0 28px;opacity:.95}
+.search{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;background:rgba(255,255,255,.95);color:var(--ink);padding:10px;border-radius:60px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.search label{display:grid;flex:1;min-width:140px;padding:2px 22px;font-size:.78rem;color:var(--muted)}
+.search select{border:0;background:transparent;font-weight:700;font-size:1rem;color:var(--ink);cursor:pointer}
+.go{border:0;background:var(--p);color:#fff;border-radius:40px;padding:12px 32px;font-weight:700;cursor:pointer;display:inline-block;transition:transform .15s}
+.go:active{transform:scale(.96)}
+.go.alt{background:transparent;color:var(--p);border:2px solid var(--p)}
+.seg{display:inline-flex;margin-top:22px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:40px;padding:4px}
+.seg button{border:0;background:transparent;color:#fff;border-radius:30px;padding:6px 22px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+
+/* عام */
+.wrap{max-width:1180px;margin:auto;padding:80px 5vw 10px}
+h2{font-size:2.3rem;margin-bottom:20px}
+.lead{color:var(--muted);max-width:60ch;font-size:1.05rem}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:8px}
+.head h2{margin:0}
+#search{padding:10px 22px;border-radius:40px;border:1.5px solid var(--line);background:var(--card);min-width:240px}
+
+/* التصنيفات */
+.cats{display:flex;gap:12px;overflow-x:auto;padding-top:34px;padding-bottom:0;scrollbar-width:none}
+.cat{flex:none;display:grid;justify-items:center;gap:2px;min-width:84px;padding:12px 10px;background:var(--card);border:2px solid transparent;border-radius:20px;cursor:pointer;font-weight:700;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.cat i{font-style:normal;font-size:1.6rem}
+.cat[aria-pressed=true]{border-color:var(--p);color:var(--p)}
+
+/* البطاقات */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;margin-top:20px}
+.card{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;cursor:pointer;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.14);transition:transform .25s,box-shadow .25s;background:#234}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.card svg,.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.72))}
+.cinfo{position:absolute;inset:auto 0 0 0;padding:18px 20px;z-index:2}
+.cinfo h3{font-size:1.5rem}
+.cinfo p{font-size:.9rem;opacity:.92}
+.chip{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:0 12px;border-radius:20px;font-size:.78rem;margin-bottom:6px}
+.heart{position:absolute;top:14px;left:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#8a9a96;font-size:1.2rem;cursor:pointer}
+.heart.on{color:#e0344b}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* أرقام */
+.stats{margin:80px auto 0;max-width:1180px;padding:0 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stats div{background:var(--p);color:#fff;border-radius:var(--r);padding:26px;text-align:center}
+.stats b{display:block;font-size:2.6rem;color:var(--gold);line-height:1.2}
+.stats span{font-size:.95rem}
+
+/* التراث */
+.split{display:grid;gap:34px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.steps div{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.steps b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#0F2A26;margin-bottom:10px}
+.steps h3{color:var(--p);margin-bottom:4px}
+.steps p{font-size:.92rem;color:var(--muted);line-height:1.7}
+
+/* الولايات */
+.hscroll{display:flex;gap:16px;overflow-x:auto;padding:6px 0 20px;scroll-snap-type:x mandatory}
+.w{flex:none;width:240px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.07);border-top:6px solid var(--gold)}
+.w h3{color:var(--p);margin-bottom:6px}
+.w p{font-size:.92rem;color:var(--muted);line-height:1.7}
+
+/* الخريف */
+.band{margin-top:80px;background:linear-gradient(135deg,#0B5D55,#0a3f3a);color:#fff;padding-bottom:70px}
+.band h2{color:var(--gold)}
+.band .lead{color:#d6e6e1}
+.cal{display:flex;margin:26px 0;border-radius:14px;overflow:hidden;text-align:center;font-size:.85rem}
+.cal div{flex:1;padding:10px 2px;background:rgba(255,255,255,.12)}
+.cal .on{background:var(--gold);color:#0F2A26;font-weight:700}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.acts div{background:rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
+.acts i,.tiles i{font-style:normal;font-size:2rem}
+.acts h3{color:var(--gold)}
+.acts p{font-size:.92rem;opacity:.9;line-height:1.7}
+
+/* الثقافة */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.tiles article{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.tiles h3{margin:4px 0;color:var(--p)}
+.tiles p{font-size:.93rem;color:var(--muted);line-height:1.7}
+
+/* المخطط */
+.planner{display:flex;flex-wrap:wrap;gap:16px;align-items:end;background:var(--card);padding:24px;border-radius:var(--r);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.planner label{display:grid;font-size:.85rem;color:var(--muted)}
+.planner select{padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);min-width:150px}
+.plan{list-style:none;padding:0;margin-top:18px;display:grid;gap:12px}
+.plan li{background:var(--card);padding:16px 22px;border-radius:18px;border-right:6px solid var(--gold)}
+.plan b{color:var(--p)}
+
+/* أسئلة */
+.faq{display:grid;gap:12px;max-width:780px}
+details{background:var(--card);border-radius:18px;padding:16px 22px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin-top:8px}
+
+/* الفوتر */
+footer{margin-top:90px;background:#0A2622;color:#cfe0db;padding:50px 5vw 24px}
+.fcols{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+footer h3{color:var(--gold);margin-bottom:8px}
+footer a:hover{color:var(--gold)}
+footer small{display:block;text-align:center;margin-top:34px;opacity:.7}
+
+/* النافذة */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.sheet{position:relative;background:var(--card);border-radius:28px;max-width:540px;width:100%;max-height:92vh;overflow:auto;animation:pop .25s}
+@keyframes pop{from{transform:translateY(30px);opacity:0}}
+.close{position:absolute;top:14px;left:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#222;cursor:pointer}
+.mimg{position:relative;height:230px;background:#234}
+.mimg svg,.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mbody{padding:22px 26px 26px}
+.mbody h3{font-size:2rem;color:var(--p)}
+.tag{font-size:.88rem;color:var(--muted)}
+.best{margin:12px 0 16px;font-weight:700;color:var(--p)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* شريط الجوال */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:30;display:none;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom));font-size:.75rem;text-align:center}
+.tabbar b{display:block;font-size:1.3rem;line-height:1.2}
+.tabbar a{color:var(--muted)}
+
+@media(max-width:820px){
+  .links{display:none}.tabbar{display:flex}
+  .search{border-radius:28px}
+  h2{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){.mist{animation:none}html{scroll-behavior:auto}.sheet{animation:none}.card{transition:none}}
+
+/* ===== صفحات متعددة ===== */
+.links a.active{color:var(--gold);opacity:1;font-weight:800}
+.nav.solid .links a.active{color:var(--p)}
+.page-hero{position:relative;min-height:52vh;display:flex;align-items:flex-end;padding:120px 6vw 50px;color:#fff;overflow:hidden;background:#123}
+.page-hero svg,.page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.7))}
+.ph-in{position:relative;z-index:2;max-width:760px}
+.ph-in h1{font-size:clamp(2.4rem,7vw,4.6rem)}
+.dests{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:20px}
+.dest{display:block;aspect-ratio:3/4}
+.dest svg,.dest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dest .go{margin-top:10px;padding:6px 20px;background:var(--gold);color:#0F2A26;font-size:.9rem}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.more a{padding:10px 26px;border-radius:40px;background:var(--card);border:2px solid var(--line);font-weight:700;color:var(--p)}
+.more a:hover{background:var(--p);color:#fff}
+.tips{display:grid;gap:12px;max-width:820px}
+.tips li{background:var(--card);border-radius:16px;padding:14px 20px;list-style:none;border-right:6px solid var(--gold)}
+.note{font-size:.9rem;color:var(--muted);margin-top:14px}
+.hero .go.gold{background:var(--gold);color:#0F2A26}
+.hero .row{margin-bottom:6px}
+</style>
+</head>
+<body data-page="home"></body>
+<script>
+const PAGES={"index.html": {"body": "\n<div id=\"siteNav\"><\/div>\n\n<main>\n<section class=\"hero\" id=\"home\">\n  <svg class=\"scene\" viewBox=\"0 0 1200 700\" preserveAspectRatio=\"xMidYMax slice\" aria-hidden=\"true\">\n    <defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" class=\"s1\"/><stop offset=\".7\" class=\"s2\"/><stop offset=\"1\" class=\"s3\"/><\/linearGradient><\/defs>\n    <rect width=\"1200\" height=\"700\" fill=\"url(#sky)\"/>\n    <circle class=\"sun\" cx=\"880\" cy=\"330\" r=\"70\"/>\n    <path class=\"m1\" d=\"M0 470 L180 330 L320 430 L520 290 L700 440 L900 340 L1200 470 V700 H0Z\"/>\n    <path class=\"m2\" d=\"M0 540 Q200 430 420 520 T820 500 T1200 520 V700 H0Z\"/>\n    <path class=\"m3\" d=\"M0 610 Q300 540 600 600 T1200 590 V700 H0Z\"/>\n    <path class=\"m4\" d=\"M0 670 Q400 620 800 665 T1200 650 V700 H0Z\"/>\n  <\/svg>\n  <div class=\"mist m-a\"><\/div><div class=\"mist m-b\"><\/div>\n  <div class=\"hero-in\">\n    <p class=\"badge\" id=\"heroBadge\">الآن موسم الخريف في صلالة<\/p>\n    <h1>اكتشف <b>ظفار<\/b><\/h1>\n    <p class=\"sub\" id=\"heroText\">جبال تكسوها الغيوم، وشواطئ تمتد على بحر العرب، ومدن بُنيت على تجارة اللبان.<\/p>\n    <div class=\"row\">\n      <a class=\"go gold\" href=\"waterfalls.html\">الشلالات والعيون<\/a>\n      <a class=\"go\" href=\"mountains.html\">الجبال<\/a>\n      <a class=\"go\" href=\"tourist.html\">المناطق السياحية<\/a>\n    <\/div>\n    <div class=\"seg\" role=\"group\" aria-label=\"الموسم\">\n      <button id=\"bKh\" aria-pressed=\"true\">موسم الخريف<\/button>\n      <button id=\"bDry\" aria-pressed=\"false\">باقي العام<\/button>\n    <\/div>\n  <\/div>\n<\/section>\n\n<section class=\"wrap\">\n  <h2>اختر وجهتك<\/h2>\n  <div class=\"dests\">\n    <a class=\"card dest\" href=\"waterfalls.html\" data-art=\"طبيعة\" data-img=\"d-waterfalls.jpg\"><div class=\"cinfo\"><span class=\"chip\">6 أماكن<\/span><h3>الشلالات والعيون<\/h3><p>دربات وعين رزات وغيرها.<\/p><span class=\"go\">عرض الأماكن<\/span><\/div><\/a>\n    <a class=\"card dest\" href=\"mountains.html\" data-art=\"جبال\" data-img=\"d-mountains.jpg\"><div class=\"cinfo\"><span class=\"chip\">4 أماكن<\/span><h3>الجبال<\/h3><p>سمحان والقرا والقمر واتين.<\/p><span class=\"go\">عرض الأماكن<\/span><\/div><\/a>\n    <a class=\"card dest\" href=\"tourist.html\" data-art=\"شواطئ\" data-img=\"d-tourist.jpg\"><div class=\"cinfo\"><span class=\"chip\">8 أماكن<\/span><h3>المناطق السياحية<\/h3><p>شواطئ وأسواق وقلاع ومواقع تراث.<\/p><span class=\"go\">عرض الأماكن<\/span><\/div><\/a>\n    <a class=\"card dest\" href=\"khareef.html\" data-art=\"تاريخ\" data-img=\"d-khareef.jpg\"><div class=\"cinfo\"><span class=\"chip\">يونيو - سبتمبر<\/span><h3>موسم الخريف<\/h3><p>متى تزور؟ وماذا تفعل؟<\/p><span class=\"go\">اعرف أكثر<\/span><\/div><\/a>\n  <\/div>\n<\/section>\n\n<section class=\"wrap\">\n  <h2>مختارات<\/h2>\n  <div class=\"grid\" id=\"grid\" data-ids=\"1,14,7\"><\/div>\n<\/section>\n\n<section class=\"stats\">\n  <div><b>10<\/b><span>ولايات<\/span><\/div>\n  <div><b>4<\/b><span>مواقع تراث عالمي في أرض اللبان<\/span><\/div>\n  <div><b>3<\/b><span>أشهر خريف تقريبًا<\/span><\/div>\n  <div><b>آلاف<\/b><span>السنين من تجارة اللبان<\/span><\/div>\n<\/section>\n\n<section class=\"wrap\" id=\"heritage\">\n  <h2>أرض اللبان<\/h2>\n  <p class=\"lead\" style=\"margin-bottom:22px\">ارتبط اسم ظفار باللبان منذ آلاف السنين، وكان يُنقل من موانئها إلى حضارات العالم القديم.<\/p>\n  <div class=\"steps\">\n    <div><b>١<\/b><h3>الشجرة<\/h3><p>شجرة البوسويليا تنمو في وديان الجبال الشمالية.<\/p><\/div>\n    <div><b>٢<\/b><h3>الجرح<\/h3><p>يُجرح اللحاء جرحًا خفيفًا فتسيل منه مادة بيضاء.<\/p><\/div>\n    <div><b>٣<\/b><h3>التجفيف<\/h3><p>تتصلب القطرات إلى حبات تُجمع وتُصنَّف.<\/p><\/div>\n    <div><b>٤<\/b><h3>المبخرة<\/h3><p>يُحرق على الجمر فتملأ رائحته البيوت.<\/p><\/div>\n  <\/div>\n<\/section>\n\n<section class=\"wrap\" id=\"faq\">\n  <h2>أسئلة شائعة<\/h2>\n  <div class=\"faq\">\n    <details><summary>متى أفضل وقت لزيارة ظفار؟<\/summary><p>للأجواء الخضراء والضباب: الخريف من يونيو إلى سبتمبر. للشواطئ والمواقع الأثرية: من أكتوبر إلى مارس تقريبًا.<\/p><\/details>\n    <details><summary>كيف أصل إلى ظفار؟<\/summary><p>يوجد مطار صلالة الدولي، ويمكن الوصول بالسيارة عبر الطريق البري من شمال السلطنة. تحقق من الرحلات قبل السفر.<\/p><\/details>\n    <details><summary>هل أحتاج إلى سيارة؟<\/summary><p>يفضَّل ذلك، فالمعالم متباعدة، وطرق الجبال في الخريف قد تكون ضبابية فاحرص على القيادة بحذر.<\/p><\/details>\n  <\/div>\n<\/section>\n<\/main>\n\n<div id=\"siteFoot\"><\/div>\n", "page": "home"}, "tourist.html": {"body": "\n<div id=\"siteNav\"><\/div>\n<main>\n<section class=\"page-hero\" data-art=\"شواطئ\" data-img=\"hero-tourist.jpg\">\n  <div class=\"ph-in\"><p class=\"badge\">شواطئ وتراث وأسواق<\/p><h1>المناطق السياحية<\/h1><p class=\"sub\">من البليد وسمهرم إلى المغسيل وسوق الحصن.<\/p><\/div>\n<\/section>\n<section class=\"wrap\">\n  <p class=\"lead\" style=\"margin-bottom:6px\">اضغط على أي بطاقة لمعرفة التفاصيل وفتح موقعها في الخريطة.<\/p>\n  <div class=\"grid\" id=\"grid\"><\/div>\n  <p class=\"note\">تأكد من أوقات الدوام والزيارة قبل الذهاب.<\/p>\n<\/section>\n<section class=\"wrap\">\n  <h2>اكتشف أيضًا<\/h2>\n  <div class=\"more\" id=\"more\"><\/div>\n<\/section>\n<\/main>\n<div id=\"siteFoot\"><\/div>\n", "page": "tourist"}, "mountains.html": {"body": "\n<div id=\"siteNav\"><\/div>\n<main>\n<section class=\"page-hero\" data-art=\"جبال\" data-img=\"hero-mountains.jpg\">\n  <div class=\"ph-in\"><p class=\"badge\">إطلالات وضباب<\/p><h1>الجبال<\/h1><p class=\"sub\">مرتفعات تطل على البحر والسهل، وتكسوها الغيوم في الخريف.<\/p><\/div>\n<\/section>\n<section class=\"wrap\">\n  <p class=\"lead\" style=\"margin-bottom:6px\">اضغط على أي بطاقة لمعرفة التفاصيل وفتح موقعها في الخريطة.<\/p>\n  <div class=\"grid\" id=\"grid\"><\/div>\n  <p class=\"note\">الطرق الجبلية قد تكون ضبابية في الخريف، فاحرص على القيادة بهدوء.<\/p>\n<\/section>\n<section class=\"wrap\">\n  <h2>اكتشف أيضًا<\/h2>\n  <div class=\"more\" id=\"more\"><\/div>\n<\/section>\n<\/main>\n<div id=\"siteFoot\"><\/div>\n", "page": "mountains"}, "waterfalls.html": {"body": "\n<div id=\"siteNav\"><\/div>\n<main>\n<section class=\"page-hero\" data-art=\"طبيعة\" data-img=\"hero-waterfalls.jpg\">\n  <div class=\"ph-in\"><p class=\"badge\">مياه وخضرة<\/p><h1>الشلالات والعيون<\/h1><p class=\"sub\">وديان وعيون تتدفق في الجبال، وأجملها في موسم الخريف.<\/p><\/div>\n<\/section>\n<section class=\"wrap\">\n  <p class=\"lead\" style=\"margin-bottom:6px\">اضغط على أي بطاقة لمعرفة التفاصيل وفتح موقعها في الخريطة.<\/p>\n  <div class=\"grid\" id=\"grid\"><\/div>\n  <p class=\"note\">الشلالات موسمية وتعتمد على الأمطار، فتأكد من حالتها قبل الذهاب. لا تعبر مجرى ماء جاريًا بالسيارة.<\/p>\n<\/section>\n<section class=\"wrap\">\n  <h2>اكتشف أيضًا<\/h2>\n  <div class=\"more\" id=\"more\"><\/div>\n<\/section>\n<\/main>\n<div id=\"siteFoot\"><\/div>\n", "page": "waterfalls"}, "khareef.html": {"body": "\n<div id=\"siteNav\"><\/div>\n<main>\n<section class=\"page-hero\" data-art=\"جبال\" data-img=\"hero-khareef.jpg\">\n  <div class=\"ph-in\"><p class=\"badge\">يونيو - سبتمبر<\/p><h1>موسم الخريف<\/h1><p class=\"sub\">رياح موسمية وضباب ورذاذ، فتتحول جبال ظفار إلى اللون الأخضر.<\/p><\/div>\n<\/section>\n<section class=\"wrap\">\n  <h2>متى يكون الخريف؟<\/h2>\n  <p class=\"lead\">من أواخر يونيو إلى سبتمبر تهبّ الرياح الموسمية على ظفار فتغطي الضباب والرذاذ الجبال وتتفتح الخضرة.<\/p>\n  <div class=\"cal\" style=\"margin-top:22px\" aria-label=\"أشهر السنة، أشهر الخريف مظللة\">\n    <div>يناير<\/div><div>فبراير<\/div><div>مارس<\/div><div>أبريل<\/div><div>مايو<\/div>\n    <div class=\"on\">يونيو<\/div><div class=\"on\">يوليو<\/div><div class=\"on\">أغسطس<\/div><div class=\"on\">سبتمبر<\/div>\n    <div>أكتوبر<\/div><div>نوفمبر<\/div><div>ديسمبر<\/div>\n  <\/div>\n<\/section>\n<section class=\"wrap\">\n  <h2>ماذا تفعل؟<\/h2>\n  <div class=\"tiles\">\n    <article><i>🌫<\/i><h3>جولة في الجبال<\/h3><p>طرق الجبل صباحًا من أجمل المشاهد.<\/p><a class=\"go\" href=\"mountains.html\">صفحة الجبال<\/a><\/article>\n    <article><i>💧<\/i><h3>الوديان والعيون<\/h3><p>مياه جارية ومروج للتنزه مع العائلة.<\/p><a class=\"go\" href=\"waterfalls.html\">صفحة الشلالات<\/a><\/article>\n    <article><i>🌊<\/i><h3>الشواطئ والأسواق<\/h3><p>المغسيل وكورنيش الحافة وسوق الحصن.<\/p><a class=\"go\" href=\"tourist.html\">المناطق السياحية<\/a><\/article>\n    <article><i>🥥<\/i><h3>المذاق المحلي<\/h3><p>جوز الهند الطازج من أشهر ما يميز الموسم.<\/p><\/article>\n  <\/div>\n<\/section>\n<section class=\"wrap\">\n  <h2>نصائح قبل السفر<\/h2>\n  <ul class=\"tips\">\n    <li>الطرق الجبلية قد تكون ضبابية، فقلّل السرعة وشغّل الأنوار.<\/li>\n    <li>لا تعبر مجرى ماء جاريًا بالسيارة.<\/li>\n    <li>احجز الإقامة مبكرًا فالموسم مزدحم.<\/li>\n    <li>احمل معطفًا خفيفًا وحذاءً مناسبًا للمشي.<\/li>\n  <\/ul>\n<\/section>\n<section class=\"wrap\">\n  <h2>اكتشف أيضًا<\/h2>\n  <div class=\"more\" id=\"more\"><\/div>\n<\/section>\n<\/main>\n<div id=\"siteFoot\"><\/div>\n", "page": "khareef"}};
+const SCRIPT="/* ===== البيانات ===== */\n// الصور: ضعها في مجلد images بنفس الأسماء. وإن لم توجد تظهر رسمة بديلة.\nconst places = [\n  /* الشلالات والعيون */\n  {id:1, page:\"waterfalls\", name:\"وادي دربات\", cat:\"طبيعة\", wil:\"طاقة\", img:\"darbat.jpg\",\n   tag:\"شلال وبحيرة وسط الجبال\",\n   desc:\"من أشهر مقاصد الخريف. تتدفق فيه المياه وتحيط به المروج، ويمكن ركوب القوارب في بحيرته. والشلال موسمي يعتمد على الأمطار، فتأكد من حالته قبل الذهاب.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Wadi Darbat Dhofar\"},\n  {id:2, page:\"waterfalls\", name:\"عين رزات\", cat:\"طبيعة\", wil:\"صلالة\", img:\"razat.jpg\",\n   tag:\"عيون جارية وسط الخضرة\",\n   desc:\"عيون ماء عذب تنساب بين الأشجار وتحيط بها الحدائق، من أجمل الأماكن للتنزه العائلي.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Ain Razat Salalah\"},\n  {id:3, page:\"waterfalls\", name:\"عين صحلنوت\", cat:\"طبيعة\", wil:\"صلالة\", img:\"sahalnoot.jpg\",\n   tag:\"نبع وكهف في الجبل\",\n   desc:\"نبع جبلي يقع في مرتفعات صلالة، تحيط به الصخور والخضرة وتكثر حوله الأسر في الخريف.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Ain Sahalnoot Salalah\"},\n  {id:4, page:\"waterfalls\", name:\"عين جرزيز\", cat:\"طبيعة\", wil:\"صلالة\", img:\"jarziz.jpg\",\n   tag:\"عين وحديقة عائلية\",\n   desc:\"عين ماء تحيط بها المساحات الخضراء، مناسبة للجلوس والتنزه في أجواء الخريف.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Ain Jarziz Salalah\"},\n  {id:5, page:\"waterfalls\", name:\"عين حمران\", cat:\"طبيعة\", wil:\"صلالة\", img:\"hamran.jpg\",\n   tag:\"عين ماء قرب الجبال\",\n   desc:\"من العيون المعروفة في صلالة، تنساب مياهها بين الأشجار وتجذب الزوار في موسم الخريف.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Ain Hamran Salalah\"},\n  {id:6, page:\"waterfalls\", name:\"وادي عدونب\", cat:\"طبيعة\", wil:\"صلالة\", img:\"adonib.jpg\",\n   tag:\"وادٍ أخضر في الجبل\",\n   desc:\"وادٍ تحيط به الأشجار والجبال، تجري فيه المياه بعد الأمطار ويقصده الزوار للتنزه.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Wadi Adonib Salalah\"},\n\n  /* الجبال */\n  {id:7, page:\"mountains\", name:\"جبل سمحان\", cat:\"جبال\", wil:\"ظفار\", img:\"samhan.jpg\",\n   tag:\"أعلى قمم ظفار\",\n   desc:\"يطل على البحر من علو شاهق، وهو ضمن محمية طبيعية يعيش فيها النمر العربي والوعل.\",\n   best:\"أفضل وقت: الشتاء والربيع\", q:\"Jabal Samhan Dhofar\"},\n  {id:8, page:\"mountains\", name:\"جبل القرا\", cat:\"جبال\", wil:\"صلالة\", img:\"qara.jpg\",\n   tag:\"مرتفعات وضباب الخريف\",\n   desc:\"سلسلة جبلية تطل على سهل صلالة، تكتسي بالخضرة والغيوم في موسم الخريف.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Jabal Al Qara Salalah\"},\n  {id:9, page:\"mountains\", name:\"جبل القمر\", cat:\"جبال\", wil:\"ظفار\", img:\"qamar.jpg\",\n   tag:\"جبال غرب ظفار\",\n   desc:\"جبال تقع في الجزء الغربي من المحافظة، تتميز بإطلالاتها على الساحل.\",\n   best:\"أفضل وقت: بعد موسم الخريف\", q:\"Jabal Al Qamar Dhofar\"},\n  {id:10, page:\"mountains\", name:\"مرتفعات اتين\", cat:\"جبال\", wil:\"صلالة\", img:\"ittin.jpg\",\n   tag:\"طريق جبلي وغيوم\",\n   desc:\"منطقة مرتفعة شمال صلالة تشتهر بمناظر الضباب والإطلالات على السهل في موسم الخريف.\",\n   best:\"أفضل وقت: موسم الخريف\", q:\"Ittin Salalah\"},\n\n  /* المناطق السياحية */\n  {id:11, page:\"tourist\", name:\"موقع البليد\", cat:\"تاريخ\", wil:\"صلالة\", img:\"baleed.jpg\",\n   tag:\"ميناء تاريخي لتجارة اللبان\",\n   desc:\"موقع أثري مدرج في قائمة التراث العالمي، كان ميناءً مهمًا لتجارة اللبان، ويجاوره متحف أرض اللبان.\",\n   best:\"أفضل وقت: من أكتوبر إلى مارس\", q:\"Al Baleed Archaeological Park Salalah\"},\n  {id:12, page:\"tourist\", name:\"سمهرم (خور روري)\", cat:\"تاريخ\", wil:\"طاقة\", img:\"sumhuram.jpg\",\n   tag:\"مدينة أثرية على البحر\",\n   desc:\"بقايا مدينة قديمة تطل على البحر، ارتبطت بتصدير اللبان، ومدرجة في قائمة التراث العالمي.\",\n   best:\"أفضل وقت: بين نوفمبر وفبراير\", q:\"Khor Rori Sumhuram Taqah\"},\n  {id:13, page:\"tourist\", name:\"سوق الحصن\", cat:\"تاريخ\", wil:\"صلالة\", img:\"husn.jpg\",\n   tag:\"أسواق اللبان والبخور\",\n   desc:\"سوق تقليدي في صلالة تجد فيه اللبان والبخور والفضيات والملابس العُمانية.\",\n   best:\"أفضل وقت: المساء\", q:\"Al Husn Souq Salalah\"},\n  {id:14, page:\"tourist\", name:\"شاطئ المغسيل\", cat:\"شواطئ\", wil:\"صلالة\", img:\"mughsail.jpg\",\n   tag:\"نوافير بحرية وجرف صخري\",\n   desc:\"تتدفق مياه البحر من فتحات في الصخور وقت المد، وتحفّ بالشاطئ أشجار جوز الهند والنخيل.\",\n   best:\"أفضل وقت: الخريف، وعند المد العالي\", q:\"Mughsail Beach Salalah\"},\n  {id:15, page:\"tourist\", name:\"كورنيش الحافة\", cat:\"شواطئ\", wil:\"صلالة\", img:\"hafa.jpg\",\n   tag:\"مشي على البحر وأسواق\",\n   desc:\"واجهة بحرية في صلالة للمشي والجلوس، وبقربها أسواق الحافة.\",\n   best:\"أفضل وقت: المساء\", q:\"Al Hafa Corniche Salalah\"},\n  {id:16, page:\"tourist\", name:\"قلعة طاقة\", cat:\"تاريخ\", wil:\"طاقة\", img:\"taqa.jpg\",\n   tag:\"قلعة وبيت تراثي\",\n   desc:\"قلعة قديمة في قلب مدينة طاقة، تضم غرفًا ومقتنيات تعرّفك بحياة أهل المنطقة قديمًا.\",\n   best:\"أفضل وقت: على مدار العام\", q:\"Taqah Castle Oman\"},\n  {id:17, page:\"tourist\", name:\"قلعة مرباط\", cat:\"تاريخ\", wil:\"مرباط\", img:\"mirbat.jpg\",\n   tag:\"ميناء قديم وبيوت تراثية\",\n   desc:\"مدينة ساحلية هادئة فيها قلعة وبيوت قديمة، ارتبطت قديمًا بتجارة الخيل واللبان.\",\n   best:\"أفضل وقت: من أكتوبر إلى مارس\", q:\"Mirbat Castle Oman\"},\n  {id:18, page:\"tourist\", name:\"مسجد السلطان قابوس بصلالة\", cat:\"تاريخ\", wil:\"صلالة\", img:\"mosque.jpg\",\n   tag:\"مسجد معماري كبير\",\n   desc:\"من أبرز المساجد في المحافظة، ويزوره الناس لجمال عمارته. تأكد من أوقات الزيارة قبل الذهاب.\",\n   best:\"تأكد من أوقات الزيارة\", q:\"Sultan Qaboos Mosque Salalah\"}\n];\n\nconst pages = [\n  [\"index.html\",\"الرئيسية\"],[\"tourist.html\",\"المناطق السياحية\"],[\"mountains.html\",\"الجبال\"],\n  [\"waterfalls.html\",\"الشلالات والعيون\"],[\"khareef.html\",\"موسم الخريف\"]\n];\n\n/* ===== رسومات بديلة لكل نوع (SVG) ===== */\nfunction art(p, pre){\n  const g = pre + p.id, o = (p.id * 23) % 60;\n  const sc = {\n    \"طبيعة\": `<defs><linearGradient id=\"${g}\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7fb8a4\"/><stop offset=\"1\" stop-color=\"#dff0e0\"/><\/linearGradient><\/defs>\n      <rect width=\"400\" height=\"500\" fill=\"url(#${g})\"/>\n      <path d=\"M0 250 Q100 170 200 230 T400 200 V500 H0Z\" fill=\"#3f8a6c\"/>\n      <path d=\"M0 320 Q150 250 300 310 T400 290 V500 H0Z\" fill=\"#2c7458\"/>\n      <path d=\"M${150+o} 240 V350 M${160+o} 245 V350 M${170+o} 240 V350\" stroke=\"#fff\" stroke-width=\"5\" opacity=\".75\"/>\n      <ellipse cx=\"${160+o}\" cy=\"360\" rx=\"60\" ry=\"14\" fill=\"#8fd3d0\" opacity=\".85\"/>\n      <path d=\"M0 400 Q200 350 400 410 V500 H0Z\" fill=\"#1d5c47\"/>`,\n    \"شواطئ\": `<defs><linearGradient id=\"${g}\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8ed0e3\"/><stop offset=\".55\" stop-color=\"#f6e2b8\"/><\/linearGradient><\/defs>\n      <rect width=\"400\" height=\"500\" fill=\"url(#${g})\"/>\n      <circle cx=\"${280-o/2}\" cy=\"150\" r=\"46\" fill=\"#fff3c4\"/>\n      <rect y=\"250\" width=\"400\" height=\"130\" fill=\"#2c8aa0\"/>\n      <path d=\"M0 270 Q50 255 100 270 T200 270 T300 270 T400 270\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" opacity=\".7\"/>\n      <path d=\"M0 310 Q50 295 100 310 T200 310 T300 310 T400 310\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" opacity=\".5\"/>\n      <path d=\"M0 370 Q200 340 400 375 V500 H0Z\" fill=\"#e9cf99\"/>\n      <path d=\"M90 420 Q95 330 110 290\" stroke=\"#5b3a20\" stroke-width=\"8\" fill=\"none\"/>\n      <path d=\"M110 290 Q70 280 45 300 M110 290 Q140 270 170 290 M110 290 Q100 262 85 250 M110 290 Q130 262 150 255\" stroke=\"#2f7a45\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/>`,\n    \"تاريخ\": `<defs><linearGradient id=\"${g}\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e9b86a\"/><stop offset=\"1\" stop-color=\"#f8e6c4\"/><\/linearGradient><\/defs>\n      <rect width=\"400\" height=\"500\" fill=\"url(#${g})\"/>\n      <circle cx=\"${90+o}\" cy=\"130\" r=\"40\" fill=\"#fff0c0\" opacity=\".9\"/>\n      <path d=\"M0 360 Q120 310 240 350 T400 330 V500 H0Z\" fill=\"#d8aa5e\"/>\n      <g fill=\"#8a5f2a\"><rect x=\"120\" y=\"230\" width=\"160\" height=\"130\"/><rect x=\"120\" y=\"212\" width=\"22\" height=\"18\"/><rect x=\"156\" y=\"212\" width=\"22\" height=\"18\"/><rect x=\"192\" y=\"212\" width=\"22\" height=\"18\"/><rect x=\"228\" y=\"212\" width=\"22\" height=\"18\"/><rect x=\"262\" y=\"212\" width=\"18\" height=\"18\"/><rect x=\"95\" y=\"190\" width=\"50\" height=\"170\"/><rect x=\"95\" y=\"172\" width=\"14\" height=\"18\"/><rect x=\"131\" y=\"172\" width=\"14\" height=\"18\"/><\/g>\n      <path d=\"M170 360 V310 Q200 280 230 310 V360Z\" fill=\"#4a2f12\"/>\n      <path d=\"M0 410 Q200 370 400 420 V500 H0Z\" fill=\"#c4964a\"/>`,\n    \"جبال\": `<defs><linearGradient id=\"${g}\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6e95b8\"/><stop offset=\"1\" stop-color=\"#d8e6ee\"/><\/linearGradient><\/defs>\n      <rect width=\"400\" height=\"500\" fill=\"url(#${g})\"/>\n      <path d=\"M0 320 L${90+o} 150 L${190+o} 270 L${270+o/2} 190 L400 330 V500 H0Z\" fill=\"#587d6c\"/>\n      <path d=\"M0 390 L${120-o/2} 270 L220 360 L330 260 L400 340 V500 H0Z\" fill=\"#3e6a57\"/>\n      <ellipse cx=\"200\" cy=\"340\" rx=\"260\" ry=\"28\" fill=\"#fff\" opacity=\".35\"/>\n      <path d=\"M0 440 Q200 390 400 450 V500 H0Z\" fill=\"#2d5545\"/>`\n  };\n  return `<svg viewBox=\"0 0 400 500\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">${sc[p.cat]}<\/svg>`;\n}\nconst photo = (file, alt) => `<img src=\"images/${file}\" alt=\"${alt}\" onerror=\"this.remove()\">`;\nconst $ = s => document.querySelector(s);\nconst page = document.body.dataset.page;\n\n/* ===== الشريط العلوي والفوتر وشريط الجوال والنافذة ===== */\nconst here = (window.__here || \"index.html\");\n$(\"#siteNav\").outerHTML = `\n<header class=\"nav\" id=\"nav\">\n  <a class=\"logo\" href=\"index.html\"><span>◆<\/span> ظفار<\/a>\n  <nav class=\"links\">${pages.map(p => `<a href=\"${p[0]}\" class=\"${p[0] === here ? \"active\" : \"\"}\">${p[1]}<\/a>`).join(\"\")}<\/nav>\n  <div class=\"tools\"><button class=\"pill\" id=\"themeBtn\" aria-label=\"الوضع الليلي\">◐<\/button><\/div>\n<\/header>`;\n\n$(\"#siteFoot\").outerHTML = `\n<footer>\n  <div class=\"fcols\">\n    <div><h3>ظفار<\/h3><p>موقع تعريفي عن محافظة ظفار، سلطنة عُمان.<\/p><\/div>\n    <div><h3>الصفحات<\/h3><p>${pages.map(p => `<a href=\"${p[0]}\">${p[1]}<\/a>`).join(\"<br>\")}<\/p><\/div>\n    <div><h3>تنبيه<\/h3><p>للتأكد من المواعيد وحالة الأماكن (خاصة الشلالات)، راجع الجهات السياحية الرسمية قبل السفر.<\/p><\/div>\n  <\/div>\n  <small>© ظفار<\/small>\n<\/footer>\n<nav class=\"tabbar\" aria-label=\"التنقل\">\n  <a href=\"index.html\"><b>⌂<\/b>الرئيسية<\/a><a href=\"tourist.html\"><b>◎<\/b>سياحة<\/a>\n  <a href=\"mountains.html\"><b>⛰<\/b>جبال<\/a><a href=\"waterfalls.html\"><b>💧<\/b>شلالات<\/a>\n<\/nav>\n<div class=\"modal\" id=\"modal\" hidden>\n  <div class=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mTitle\">\n    <button class=\"close\" id=\"mClose\" aria-label=\"إغلاق\">✕<\/button>\n    <div class=\"mimg\" id=\"mImg\"><\/div>\n    <div class=\"mbody\">\n      <h3 id=\"mTitle\"><\/h3><p class=\"tag\" id=\"mTag\"><\/p><p id=\"mDesc\"><\/p><p class=\"best\" id=\"mBest\"><\/p>\n      <div class=\"row\"><a class=\"go\" id=\"mMap\" target=\"_blank\" rel=\"noopener\">افتح في الخريطة<\/a><\/div>\n    <\/div>\n  <\/div>\n<\/div>`;\n\n/* ===== رسم الخلفيات للعناصر التي لها data-art ===== */\ndocument.querySelectorAll(\"[data-art]\").forEach((el, i) => {\n  const cat = el.dataset.art;\n  el.insertAdjacentHTML(\"afterbegin\", art({id: 100 + i, cat}, \"x\") + (el.dataset.img ? photo(el.dataset.img, \"\") : \"\"));\n});\n\n/* ===== البطاقات ===== */\nconst grid = $(\"#grid\");\nfunction render(){\n  if(!grid) return;\n  const ids = grid.dataset.ids ? grid.dataset.ids.split(\",\").map(Number) : null;\n  const list = places.filter(p => ids ? ids.includes(p.id) : p.page === page);\n  grid.innerHTML = list.map(p => `\n    <article class=\"card\" data-id=\"${p.id}\" tabindex=\"0\">\n      ${art(p, \"c\")}${photo(p.img, p.name)}\n      <div class=\"cinfo\"><span class=\"chip\">${p.cat}<\/span><h3>${p.name}<\/h3><p>${p.wil} · ${p.tag}<\/p><\/div>\n    <\/article>`).join(\"\");\n}\nrender();\nif(grid){\n  grid.addEventListener(\"click\", e => { const c = e.target.closest(\".card\"); if(c) openModal(+c.dataset.id); });\n  grid.addEventListener(\"keydown\", e => { if(e.key === \"Enter\" && e.target.classList.contains(\"card\")) openModal(+e.target.dataset.id); });\n}\n\n/* ===== النافذة ===== */\nfunction openModal(id){\n  const p = places.find(x => x.id === id);\n  $(\"#mImg\").innerHTML = art(p, \"m\") + photo(p.img, p.name);\n  $(\"#mTitle\").textContent = p.name;\n  $(\"#mTag\").textContent = `${p.cat} · ${p.wil}`;\n  $(\"#mDesc\").textContent = p.desc;\n  $(\"#mBest\").textContent = p.best;\n  $(\"#mMap\").href = \"https://www.google.com/maps/search/\" + encodeURIComponent(p.q);\n  $(\"#modal\").hidden = false;\n  $(\"#mClose\").focus();\n}\nconst closeModal = () => { $(\"#modal\").hidden = true; };\n$(\"#mClose\").onclick = closeModal;\n$(\"#modal\").addEventListener(\"click\", e => { if(e.target.id === \"modal\") closeModal(); });\ndocument.addEventListener(\"keydown\", e => { if(e.key === \"Escape\") closeModal(); });\n\n/* ===== أزرار \"اكتشف أيضًا\" ===== */\nconst more = $(\"#more\");\nif(more) more.innerHTML = pages.filter(p => p[0] !== here).map(p => `<a href=\"${p[0]}\">${p[1]}<\/a>`).join(\"\");\n\n/* ===== موسم الصفحة الرئيسية ===== */\nconst hero = $(\".hero\");\nif(hero && $(\"#bKh\")){\n  const season = dry => {\n    hero.classList.toggle(\"dry-mode\", dry);\n    $(\"#bKh\").setAttribute(\"aria-pressed\", !dry);\n    $(\"#bDry\").setAttribute(\"aria-pressed\", dry);\n    $(\"#heroBadge\").textContent = dry ? \"الآن: أجواء صافية على الشواطئ والمواقع الأثرية\" : \"الآن موسم الخريف في صلالة\";\n    $(\"#heroText\").textContent = dry\n      ? \"بحر هادئ وسماء صافية ومواقع أثرية، فرصة لاستكشاف ظفار بعيدًا عن الزحام.\"\n      : \"جبال تكسوها الغيوم، وشواطئ تمتد على بحر العرب، ومدن بُنيت على تجارة اللبان.\";\n  };\n  $(\"#bKh\").onclick = () => season(false);\n  $(\"#bDry\").onclick = () => season(true);\n}\n\n/* ===== الوضع الليلي وشريط التمرير ===== */\n$(\"#themeBtn\").onclick = () => {\n  const r = document.documentElement;\n  r.dataset.theme = r.dataset.theme === \"dark\" ? \"light\" : \"dark\";\n  try { localStorage.setItem(\"dhofarTheme\", r.dataset.theme); } catch(e){}\n};\ntry { const t = localStorage.getItem(\"dhofarTheme\"); if(t) document.documentElement.dataset.theme = t; } catch(e){}\nconst nav = $(\"#nav\");\nconst onScroll = () => nav.classList.toggle(\"solid\", scrollY > 60);\naddEventListener(\"scroll\", onScroll, {passive:true}); onScroll();\n";
+function go(f,keep){
+  if(!PAGES[f]) f="index.html";
+  const p=PAGES[f];
+  window.__here=f;
+  document.body.innerHTML=p.body;
+  document.body.dataset.page=p.page;
+  if(!keep) scrollTo(0,0);
+  try{ new Function(SCRIPT)(); }catch(e){ console.error(e); }
+  const name=f.replace(".html","");
+  if(location.hash!=="#"+name) history.replaceState(null,"","#"+name);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]");
+  if(!a) return;
+  const h=a.getAttribute("href");
+  if(/\.html$/.test(h)){ e.preventDefault(); go(h); }
+},true);
+addEventListener("hashchange",()=>go((location.hash.slice(1)||"index")+".html"));
+go((location.hash.slice(1)||"index")+".html",true);
+</script>
+</html>
